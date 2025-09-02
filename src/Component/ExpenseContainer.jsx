@@ -9,7 +9,7 @@ function ExpenseContainer() {
   // ✅ Fetch all expenses from DB
   async function getExpenses() {
     try {
-      const response = await fetch("http://localhost:3333");
+      const response = await fetch("https://expensetrackerbackend-nqo8.onrender.com/");
       const data = await response.json();
       setExpense(data);
     } catch (error) {
@@ -25,7 +25,7 @@ function ExpenseContainer() {
   // ✅ Add expense
   async function addExpense(title, amount, type) {
     try {
-      const response = await fetch("http://localhost:3333/student", {
+      const response = await fetch("https://expensetrackerbackend-nqo8.onrender.com/student", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, amount, type }),
@@ -44,7 +44,7 @@ function ExpenseContainer() {
   // ✅ Delete expense
   async function deleteExpense(id) {
     try {
-      await fetch(`http://localhost:3333/del/${id}`, {
+      await fetch(`https://expensetrackerbackend-nqo8.onrender.com/del/${id}`, {
         method: "DELETE",
       });
       getExpenses();
