@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Expenseitem from "./Expenseitem";
+import ExpenseItem from "./ExpenseItem";
 
 function History(props) {
   const [filter, setFilter] = useState();
@@ -17,7 +17,7 @@ function History(props) {
       <button className="i" onClick={() => setFilter("expense")}>Expense</button> */}
 
       {props.expense.map((item) => (
-        <Expenseitem
+        <ExpenseItem
           key={item.id}
           expense={item}
           deleteExpense={props.deleteExpense}
